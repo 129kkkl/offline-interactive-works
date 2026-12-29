@@ -89,7 +89,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
       gap: 24px;
     }
     .card {
@@ -137,6 +137,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       padding-top: 16px;
       border-top: 1px solid rgba(48, 54, 61, 0.6);
     }
@@ -172,34 +174,34 @@
   <div class="container">
     <header>
       <h1>Aclaw 3D & 交互作品数字展厅</h1>
-      <p class="subtitle">沉浸式体素建筑、程序化 3D 场景与 WebGL 交互创意艺术作品集，无需安装或配置，点击任意卡片即可在浏览器中全屏体验。</p>
+      <p class="subtitle">从广州的珠江夜景到北欧的晨雾峡湾，点击卡片即可探索。滕王阁提供离线文件，下载后用浏览器打开。</p>
       <div class="badges">
         <span class="badge">🌐 Three.js & WebGL</span>
         <span class="badge">🏯 纯代码程序化建模</span>
-        <span class="badge">⚡ 60FPS 实时渲染</span>
-        <span class="badge">📦 零依赖单文件</span>
+        <span class="badge">⚡ 实时渲染</span>
+        <span class="badge">📦 部分作品可离线体验</span>
       </div>
       <div class="search-box">
-        <input type="text" class="search-input" id="search" placeholder="搜索作品（如：体素、广州、科隆、黄沙、水流...）" oninput="filterCards()">
+        <input type="text" class="search-input" id="search" aria-label="搜索作品" placeholder="搜索作品（如：体素、广州、科隆、黄沙、流体）" oninput="filterCards()">
       </div>
     </header>
 
     <div class="grid" id="grid">
       <!-- 滕王阁·体素黄昏 -->
-      <a class="card" href="https://129kkkl.github.io/tengwang-pavilion-voxel/" target="_blank">
+      <a class="card" href="https://github.com/129kkkl/tengwang-pavilion-voxel/blob/main/tengwangge-voxel.standalone.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Voxel Architecture</div>
           <div class="card-title">滕王阁 · 体素黄昏</div>
-          <div class="card-desc">超大体素中式古建瑰宝，飞檐斗拱、台基水阁与黄昏大气光影实时演算。</div>
+          <div class="card-desc">在赣江暮色里看飞檐、斗拱与水面倒影。进入 GitHub 文件页，点击 Download raw file 下载 HTML。</div>
         </div>
         <div class="card-bottom">
           <div class="card-tags"><span class="tag">Three.js</span><span class="tag">古建筑</span></div>
-          <span class="launch-btn">进入体验 →</span>
+          <span class="launch-btn">查看离线文件 →</span>
         </div>
       </a>
 
       <!-- 云山巨城 -->
-      <a class="card" href="云山巨城_离线版.html" target="_blank">
+      <a class="card" href="云山巨城_离线版.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Megacity 3D</div>
           <div class="card-title">云山巨城 · 仙阙飞瀑</div>
@@ -212,7 +214,7 @@
       </a>
 
       <!-- 体素广州 -->
-      <a class="card" href="体素广州_新中轴夜景_离线版.html" target="_blank">
+      <a class="card" href="体素广州_新中轴夜景_离线版.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Procedural City</div>
           <div class="card-title">体素广州 · 新中轴夜景</div>
@@ -225,7 +227,7 @@
       </a>
 
       <!-- 黄沙边镇 -->
-      <a class="card" href="黄沙边镇.html" target="_blank">
+      <a class="card" href="黄沙边镇.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Western Voxel</div>
           <div class="card-title">黄沙边镇 · Yellow Sand Gulch</div>
@@ -238,7 +240,7 @@
       </a>
 
       <!-- 北行·峡湾航记 -->
-      <a class="card" href="北行_Northbound_峡湾航记.html" target="_blank">
+      <a class="card" href="北行_Northbound_峡湾航记.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Atmospheric 3D</div>
           <div class="card-title">北行 · 峡湾航记 (Northbound)</div>
@@ -251,7 +253,7 @@
       </a>
 
       <!-- 云阙_云海浮阁 -->
-      <a class="card" href="云阙_云海浮阁.html" target="_blank">
+      <a class="card" href="云阙_云海浮阁.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Fantasy Architecture</div>
           <div class="card-title">云阙 · 云海浮阁</div>
@@ -264,7 +266,7 @@
       </a>
 
       <!-- 科隆大教堂_体素黄昏 -->
-      <a class="card" href="科隆大教堂_体素黄昏_优化版.html" target="_blank">
+      <a class="card" href="科隆大教堂_体素黄昏_优化版.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Gothic Voxel</div>
           <div class="card-title">科隆大教堂 · 体素黄昏</div>
@@ -277,7 +279,7 @@
       </a>
 
       <!-- 雨夜便利店街角 -->
-      <a class="card" href="雨夜便利店街角_离线版.html" target="_blank">
+      <a class="card" href="雨夜便利店街角_离线版.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Cyberpunk / Mood</div>
           <div class="card-title">雨夜便利店街角</div>
@@ -290,7 +292,7 @@
       </a>
 
       <!-- 风野 Petalwind -->
-      <a class="card" href="风野_Petalwind_离线版.html" target="_blank">
+      <a class="card" href="风野_Petalwind_离线版.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Nature / Interactive</div>
           <div class="card-title">风野 · Petalwind</div>
@@ -303,11 +305,11 @@
       </a>
 
       <!-- 箱庭小镇 -->
-      <a class="card" href="箱庭小镇.html" target="_blank">
+      <a class="card" href="箱庭小镇.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Voxel Diorama</div>
-          <div class="card-title">欧洲箱庭小镇</div>
-          <div class="card-desc">精致的微缩欧式海滨箱庭，小巧玲珑的瓦屋顶、鹅卵石街巷与港湾帆船。</div>
+          <div class="card-title">暮港箱庭 · Hearthwick</div>
+          <div class="card-desc">沿石阶走过海滨小镇，俯看瓦屋顶、街巷与港湾帆船。加载场景时需要联网。</div>
         </div>
         <div class="card-bottom">
           <div class="card-tags"><span class="tag">箱庭微缩</span><span class="tag">海滨</span></div>
@@ -316,7 +318,7 @@
       </a>
 
       <!-- WebGL 流体模拟 -->
-      <a class="card" href="webgl-fluid-simulation.html" target="_blank">
+      <a class="card" href="webgl-fluid-simulation.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Physics Simulation</div>
           <div class="card-title">WebGL 高效流体模拟</div>
@@ -329,7 +331,7 @@
       </a>
 
       <!-- 机械键盘配置器 -->
-      <a class="card" href="https://129kkkl.github.io/mechanical-keyboard-configurator/" target="_blank">
+      <a class="card" href="https://129kkkl.github.io/mechanical-keyboard-configurator/" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Web Tool</div>
           <div class="card-title">客制化机械键盘配置器</div>
@@ -342,7 +344,7 @@
       </a>
 
       <!-- 取舍留下的形状 -->
-      <a class="card" href="取舍留下的形状_离线版.html" target="_blank">
+      <a class="card" href="取舍留下的形状_离线版.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Generative Art</div>
           <div class="card-title">取舍留下的形状</div>
@@ -355,7 +357,7 @@
       </a>
 
       <!-- 未定形 -->
-      <a class="card" href="未定形_离线版.html" target="_blank">
+      <a class="card" href="未定形_离线版.html" target="_blank" rel="noopener">
         <div class="card-top">
           <div class="card-type">Particle Field</div>
           <div class="card-title">未定形 · The Unformed</div>
